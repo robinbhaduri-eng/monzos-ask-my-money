@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MonzOS Ask My Money Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell" aria-label="MonzOS Ask My Money prototype">
+    <button id="openNotes" class="demo-script-button" type="button">Demo script</button>
+    <div class="device">
+      <div class="status-bar" aria-hidden="true">
+        <span>8:24</span>
+        <span class="status-signals">
+          <span>5G</span>
+          <span class="battery"><span></span></span>
+        </span>
+      </div>
+
+      <section id="homeScreen" class="screen screen-active home-screen" aria-labelledby="home-title">
+        <header class="app-header">
+          <button class="avatar" type="button" aria-label="Profile">RB</button>
+          <button id="openSearchFromHome" class="search-pill" type="button" aria-label="Open Search">
+            <span class="search-mark" aria-hidden="true"></span>
+          </button>
+          <button class="plus-pill" type="button" aria-label="Add">+</button>
+        </header>
+
+        <section class="balance-card" aria-label="Account balance">
+          <div class="balance-topline">
+            <span class="brand">monzo</span>
+            <span class="balance">£500.00</span>
+          </div>
+          <p class="sort-code">04-00-05 · 09791598</p>
+          <div class="quick-actions">
+            <button type="button">+ Add money</button>
+            <button type="button">Card</button>
+            <button type="button">More</button>
+          </div>
+        </section>
+
+        <section class="content-card activity-card">
+          <div class="card-title-row">
+            <h1 id="home-title">Activity</h1>
+            <button type="button">Edit</button>
+          </div>
+          <div class="activity-row">
+            <span class="merchant-badge">RB</span>
+            <div class="activity-meta">
+              <strong>Salary</strong>
+              <p>Bank transfer · Today</p>
+            </div>
+            <span class="positive">+£500.00</span>
+          </div>
+          <button class="activity-nudge" type="button">
+            <span class="nudge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 9h10l-1 9H8z"></path>
+                <path d="M9 6h6"></path>
+              </svg>
+            </span>
+            <span class="nudge-copy">
+              <strong>Sort salary into Pots</strong>
+              <span>Split £500 between bills, savings and spending</span>
+            </span>
+            <span class="nudge-chevron" aria-hidden="true">›</span>
+          </button>
+          <button class="see-all" type="button">
+            <span>See all activity</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </section>
+
+        <section class="content-card ask-entry-card">
+          <div class="ask-entry-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12a7 7 0 0 1 14 0v1.5a3.5 3.5 0 0 1-3.5 3.5H13l-3.5 2v-2H8.5A3.5 3.5 0 0 1 5 13.5z"></path>
+              <path d="M9 11h6"></path>
+              <path d="M9 14h4"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="section-kicker">Ask Anything</p>
+            <h2>Can I afford a flight?</h2>
+            <p>Ask about spending, bills and Pots in one place.</p>
+          </div>
+          <button id="openSearchFromCard" class="primary-button" type="button">Ask a money question</button>
+        </section>
+
+        <section class="content-card suggested-card">
+          <div class="card-title-row">
+            <h2>Suggested for you, Robin</h2>
+            <button type="button">Do more</button>
+          </div>
+          <div class="suggestion-strip">
+            <div class="suggestion-tile">
+              <button type="button" aria-label="Dismiss">×</button>
+              <div class="tile-art card-art"></div>
+              <strong>Open your Joint Account</strong>
+            </div>
+            <div class="suggestion-tile">
+              <button type="button" aria-label="Dismiss">×</button>
+              <div class="tile-art parachute-art"></div>
+              <strong>Get an overdraft</strong>
+            </div>
+            <div class="suggestion-tile">
+              <button type="button" aria-label="Dismiss">×</button>
+              <div class="tile-art pot-art"></div>
+              <strong>Start your Holiday Pot</strong>
+            </div>
+          </div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Demo navigation">
+          <span class="active">Home</span>
+          <span>Trends</span>
+          <span>Extra</span>
+          <span>Payments</span>
+          <span>Help</span>
+        </nav>
+      </section>
+
+      <section id="searchScreen" class="screen search-screen" aria-labelledby="search-title">
+        <div class="search-top">
+          <label class="search-input">
+            <span aria-hidden="true"></span>
+            <input id="queryInput" type="text" value="Can I afford a £1,400 flight in August?" aria-label="Ask Monzo anything" />
+          </label>
+          <button id="closeSearch" class="round-button" type="button" aria-label="Close search">×</button>
+        </div>
+        <div class="filter-row" aria-label="Search categories">
+          <button class="active" type="button">Activity</button>
+          <button type="button">Payees</button>
+          <button type="button">Money</button>
+          <button type="button">Help</button>
+        </div>
+
+        <section class="content-card search-suggestions">
+          <h1 id="search-title">Search suggestions</h1>
+          <button class="suggestion-query" type="button">
+            <span class="mini-search" aria-hidden="true"></span>
+            <span>Can I afford a £1,400 flight in August?</span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+          <button class="suggestion-query muted-suggestion" type="button">
+            <span class="mini-search" aria-hidden="true"></span>
+            <span>What did I spend on my Berlin trip?</span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+          <button class="suggestion-query muted-suggestion" type="button">
+            <span class="mini-search" aria-hidden="true"></span>
+            <span>Have I bought coffee from Pret more than 5 times?</span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+        </section>
+      </section>
+
+      <section id="answerScreen" class="screen answer-screen" aria-labelledby="answer-title">
+        <header class="sub-header">
+          <button id="backToSearch" class="round-button" type="button" aria-label="Back to search">‹</button>
+          <span class="context-pill">Ask My Money</span>
+        </header>
+
+        <section class="hero-answer">
+          <p class="section-kicker">You asked</p>
+          <h1 id="answer-title">Can I afford a £1,400 flight in August?</h1>
+          <div class="verdict-card">
+            <div class="verdict-headline">
+              <span class="verdict-pill">Yes</span>
+              <p>You can afford the flight in August — but it would leave you <strong>£120 below</strong> your usual safety buffer.</p>
+            </div>
+            <dl class="verdict-breakdown">
+              <div>
+                <dt>August balance</dt>
+                <dd>£1,780</dd>
+              </div>
+              <div>
+                <dt>After the flight</dt>
+                <dd>£380</dd>
+              </div>
+              <div>
+                <dt>Your usual buffer</dt>
+                <dd>£500</dd>
+              </div>
+            </dl>
+            <button id="openWhy" class="secondary-button" type="button">Why we think this</button>
+          </div>
+        </section>
+
+        <section class="content-card assist-card">
+          <p class="assist-kicker">Monzo suggests</p>
+          <h2>Book the flight and keep your £500 buffer</h2>
+          <p>Set aside <strong>£50 a week for 4 weeks</strong>, then book. You'd land in August with your full buffer intact.</p>
+          <ol class="assist-plan" aria-label="Weekly savings plan">
+            <li><span>Wk 1</span><strong>£50</strong></li>
+            <li><span>Wk 2</span><strong>£50</strong></li>
+            <li><span>Wk 3</span><strong>£50</strong></li>
+            <li><span>Wk 4</span><strong>£50</strong></li>
+            <li class="assist-plan-finish"><span>Aug</span><strong>Book ✈</strong></li>
+          </ol>
+          <button id="createPlan" class="primary-button" type="button">Create this plan</button>
+          <p class="assist-footnote">Nothing moves until you confirm each week.</p>
+        </section>
+      </section>
+
+      <section id="whyScreen" class="screen why-screen" aria-labelledby="why-title">
+        <header class="sub-header">
+          <button id="closeWhy" class="round-button" type="button" aria-label="Back to answer">‹</button>
+          <span class="context-pill">Why we think this</span>
+        </header>
+
+        <section class="content-card why-card">
+          <h1 id="why-title">Monzo checked these signals</h1>
+          <p class="why-intro">Here’s what we used for this answer. You should always be able to check the facts behind financial guidance.</p>
+          <div id="signalList" class="signal-list"></div>
+        </section>
+
+        <section class="content-card warning-card">
+          <h2>Data completeness</h2>
+          <p>We included your connected Amex balance. If other accounts are missing, this answer may be incomplete.</p>
+        </section>
+      </section>
+
+      <section id="planScreen" class="screen plan-screen" aria-labelledby="plan-title">
+        <button class="round-button close-plan" type="button" aria-label="Close">×</button>
+        <div class="success-check" aria-hidden="true">
+          <span>✓</span>
+        </div>
+        <section class="success-card">
+          <h1 id="plan-title">Flight Pot plan created</h1>
+          <p>We’ll remind you to move £50 each week before you book. You stay in control and can skip any reminder.</p>
+          <button id="restartFromPlan" class="primary-button" type="button">Done</button>
+        </section>
+      </section>
+
+      <div id="notesOverlay" class="sheet-overlay" hidden>
+        <section class="notes-sheet" aria-labelledby="notes-title">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="notes-header">
+            <h2 id="notes-title">2-minute demo script</h2>
+            <button id="closeNotes" class="round-button" type="button" aria-label="Close walkthrough">×</button>
+          </div>
+          <ol class="script-list">
+            <li><strong>Frame:</strong> Search is the safest AI entry point because the customer already expressed intent.</li>
+            <li><strong>Ingredients:</strong> Monzo already has onboarding intent, Pots, connected accounts, Activity, Help, and Search.</li>
+            <li><strong>Ask:</strong> "Can I afford a £1,400 flight in August?"</li>
+            <li><strong>Explain:</strong> In banking, answers must be inspectable, not just fluent.</li>
+            <li><strong>Act:</strong> Start with one-tap, reversible actions before autonomous money movement.</li>
+          </ol>
+          <div class="tradeoff-list">
+            <h3>Trade-offs to say out loud</h3>
+            <p><strong>Trust vs automation:</strong> too little is better search; too much feels like Monzo is deciding for you.</p>
+            <p><strong>LTV vs CSX:</strong> recommendations must improve financial progress, not just product conversion.</p>
+            <p><strong>Reliability:</strong> every answer links back to retrieved facts and assumptions.</p>
+          </div>
+          <button id="resetDemo" class="primary-button" type="button">Reset demo</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
